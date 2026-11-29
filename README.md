@@ -4,15 +4,17 @@
 
 Dự án phân tích bộ dữ liệu về thói quen dùng điện thoại trước khi ngủ và so sánh khả năng phân loại `sleep_debt_category` từ ba nhóm đặc trưng chính cùng một phép thử ablation. Dự án không dùng ID, thời lượng/chất lượng giấc ngủ, số lần báo thức, điểm mệt mỏi hay chính nhãn làm đầu vào vì chúng có thể là thành phần hoặc đại diện gần của nhãn. Đây là bài tập phân tích trên **dữ liệu mô phỏng**, không phải nghiên cứu trên mẫu người thật, công cụ chẩn đoán hay bằng chứng về quan hệ nhân quả.
 
-Trang Kaggle mô tả dữ liệu là telemetry lối sống cắt ngang được tạo bằng mô phỏng; bộ dữ liệu có cả mục tiêu `next_day_fatigue_score` và nhãn phân loại `sleep_debt_category`. Phần mô tả Collection Methodology nói độ sáng màn hình và bộ lọc ánh sáng xanh được dùng để mô phỏng ức chế melatonin, còn thể loại ứng dụng được gán trọng số kích thích; sau đó mô phỏng suy giảm kiến trúc giấc ngủ và thêm nhiễu. Đây là bằng chứng rằng các biến độ sáng, bộ lọc và ứng dụng liên hệ trực tiếp với cơ chế sinh dữ liệu, nhưng vẫn chưa cho biết chính xác quy tắc gán `sleep_debt_category`. Hai notebook Kaggle tham khảo chỉ đọc nhãn có sẵn, không tạo hay giải thích công thức nhãn. Một notebook đưa nhiều chỉ số giấc ngủ/mệt mỏi vào mô hình; notebook còn lại dùng `sleep_latency_min` và mã hóa biến phân loại trước khi chia tập. Dự án loại các chỉ số giấc ngủ/mệt mỏi khỏi đầu vào và chỉ fit tiền xử lý trong pipeline. Kết quả vẫn chỉ mô tả khả năng phân biệt nhãn mô phỏng, không chứng minh khả năng dự báo nợ ngủ ngoài thực tế. Bài tập này chọn phân loại `sleep_debt_category`, khác với câu hỏi gợi ý trên Kaggle về hồi quy điểm mệt mỏi.
+Trang Kaggle mô tả dữ liệu là telemetry lối sống cắt ngang được tạo bằng mô phỏng; bộ dữ liệu có cả mục tiêu `next_day_fatigue_score` và nhãn phân loại `sleep_debt_category`. Phần mô tả Collection Methodology nói độ sáng màn hình và bộ lọc ánh sáng xanh được dùng để mô phỏng ức chế melatonin, còn thể loại ứng dụng được gán trọng số kích thích; sau đó mô phỏng suy giảm kiến trúc giấc ngủ và thêm nhiễu. Đây là bằng chứng rằng các biến độ sáng, bộ lọc và ứng dụng liên hệ trực tiếp với cơ chế sinh dữ liệu, nhưng vẫn chưa cho biết chính xác quy tắc gán `sleep_debt_category`.
+
+Hai notebook Kaggle tham khảo chỉ đọc nhãn có sẵn, không tạo hay giải thích công thức nhãn. Một notebook đưa nhiều chỉ số giấc ngủ/mệt mỏi vào mô hình; notebook còn lại dùng `sleep_latency_min` và mã hóa biến phân loại trước khi chia tập. Dự án loại các chỉ số giấc ngủ/mệt mỏi khỏi đầu vào và chỉ fit tiền xử lý trong pipeline. Kết quả vẫn chỉ mô tả khả năng phân biệt nhãn mô phỏng, không chứng minh khả năng dự báo nợ ngủ ngoài thực tế. Bài tập này chọn phân loại `sleep_debt_category`, khác với câu hỏi gợi ý trên Kaggle về hồi quy điểm mệt mỏi.
 
 ## **Nguồn và giấy phép dữ liệu**
 
-- Tên: *Sleep Debt & Screen Time: Late Night Phone Habits*
+- Tên: Sleep Debt & Screen Time: Late Night Phone Habits
 - Tác giả: Samar Talwar
-- Nguồn: [Kaggle](https://www.kaggle.com/datasets/samartalwar/sleep-debt-and-screen-time-late-night-phone-habits), phiên bản 1
-- Giấy phép được trang Kaggle ghi nhận: **CC BY-SA 4.0**. Khi phân phối dữ liệu hoặc sản phẩm phái sinh, hãy ghi công tác giả và tuân thủ điều khoản chia sẻ tương tự.
-- Tệp CSV dùng trong notebook: `data/screentime_to_sleep_debt.csv` (8.500 dòng, 18 cột).
+- Nguồn: [Kaggle](https://www.kaggle.com/datasets/samartalwar/sleep-debt-and-screen-time-late-night-phone-habits)
+- Giấy phép được trang Kaggle ghi nhận: **CC BY-SA 4.0**
+- Tệp CSV dùng trong notebook: `data/screentime_to_sleep_debt.csv` (8.500 dòng, 18 cột)
 
 ## **Cấu trúc thư mục**
 
@@ -62,7 +64,7 @@ Notebook mô hình tạo các tệp trong `results/`:
 - `ket_qua_test_theo_lop.csv`: precision, recall, F1, support và khoảng tin cậy theo lớp cho mô hình được chọn và baseline trên holdout.
 - `ma_tran_nham_lan_holdout.png`: confusion matrix của mô hình được chọn và baseline.
 
-Notebook EDA dùng toàn bộ dữ liệu cho mô tả và trực quan hóa, đồng thời hiển thị bảng kiểm toán đặc trưng đầu vào/loại trừ. Các phân tích theo nhãn chỉ mang tính mô tả; chúng không xác nhận công thức nhãn hay quan hệ nhân quả. CSV trong `results/` hiện phản ánh pipeline mới, nhưng holdout đã được xem trong vòng phát triển trước đó nên kết quả này chỉ là kiểm tra tái lập, không phải đánh giá độc lập. Mọi vòng điều chỉnh tiếp theo cần một holdout mới hoặc dữ liệu độc lập.
+Notebook EDA dùng toàn bộ dữ liệu cho mô tả và trực quan hóa, đồng thời hiển thị bảng kiểm toán đặc trưng đầu vào. Các phân tích theo nhãn chỉ mang tính mô tả, chứ không xác nhận công thức nhãn hay quan hệ nhân quả. CSV trong `results/` hiện phản ánh pipeline mới, nhưng holdout đã được xem trong vòng phát triển trước đó nên kết quả này chỉ là kiểm tra tái lập, không phải đánh giá độc lập. Mọi vòng điều chỉnh tiếp theo cần một holdout mới hoặc dữ liệu độc lập.
 
 Không thể khắc phục bằng code việc thiếu tài liệu định nghĩa nhãn hoặc thiếu dữ liệu thật/độc lập. Trước khi diễn giải điểm số như khả năng dự báo, cần xác minh quy tắc tạo nhãn với tác giả dữ liệu và đánh giá trên một mẫu độc lập.
 
