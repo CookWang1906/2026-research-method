@@ -19,30 +19,36 @@ Hai notebook Kaggle tham khảo chỉ đọc nhãn có sẵn, không tạo hay g
 ## **Cấu trúc thư mục**
 
 ```text
-data/       CSV đầu vào và bảng Excel tham khảo
-eda/        Các biểu đồ PNG do notebook EDA tạo ra
-exp/        Logic cross-validation, baseline và đánh giá mô hình
-results/    Bảng cross-validation và kết quả holdout
-src/        Notebook EDA và notebook mô hình
+assets/     Hình ảnh dùng cho báo cáo
 chapters/   Nội dung báo cáo LaTeX
+data/       Bộ dữ liệu CSV và bảng Excel tham khảo
+docs/       Bản PDF của báo cáo và slide
+eda/        Biểu đồ do notebook EDA tạo ra
+exp/        Mã Python cho cross-validation, mô hình và đánh giá
+results/    Bảng kết quả và confusion matrix
+src/        Notebook EDA và notebook mô hình
+test/       Các kiểm thử tự động bằng pytest
 ```
 
 ## **Môi trường và cách chạy**
 
-Môi trường đã kiểm tra: **Python 3.13.7**. Từ thư mục gốc dự án, tạo môi trường ảo và cài các phiên bản phụ thuộc đã khóa:
+Môi trường đã kiểm tra: **Python 3.13.7 trên Windows**. Các gói trong `requirements.txt` được khóa theo phiên bản đã sử dụng để tái lập phân tích.
+
+Từ thư mục gốc dự án, tạo môi trường ảo và cài phụ thuộc:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-Mở thư mục này trong VS Code, chọn kernel của `.venv`, rồi chạy lần lượt từ đầu đến cuối:
+Mở thư mục này trong VS Code, cài phần mở rộng Python và Jupyter, sau đó chọn kernel từ `.venv`. Chạy lần lượt:
 
-1. `src/eda.ipynb` để kiểm tra dữ liệu và tạo biểu đồ vào `eda/`.
-2. `src/main.ipynb` để so sánh mô hình và tạo bảng kết quả trong `results/`.
+1. [`src/eda.ipynb`](src/eda.ipynb) để phân tích dữ liệu và tạo các biểu đồ trong `eda/`.
+2. [`src/main.ipynb`](src/main.ipynb) để chọn mô hình, đánh giá holdout và tạo các tệp trong `results/`.
 
-Notebook tự tìm thư mục gốc dựa trên tệp CSV, nên cũng có thể chạy từ `src/`. Cần cài extension Jupyter của VS Code để chạy notebook trong editor.
+Các notebook tự tìm thư mục gốc dựa trên vị trí tệp dữ liệu, vì vậy vẫn có thể chạy từ thư mục `src/`.
 
 ## **Thiết kế đánh giá mô hình**
 
