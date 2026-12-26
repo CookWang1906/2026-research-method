@@ -8,7 +8,7 @@ Bài toán là phân loại đa lớp với biến mục tiêu là \texttt{sleep
 
 \subsection{Tiền xử lý và mô hình so sánh}
 
-Dù dữ liệu hiện không có giá trị thiếu, nhưng các bước tiền xử lý vẫn được đóng gói trong pipeline để khớp riêng ở từng fold: điền trung vị và chuẩn hóa biến số; điền giá trị phổ biến và mã hóa one-hot biến phân loại. So sánh ba mô hình là Logistic Regression, Decision Tree và Random Forest; dùng Dummy prior làm baseline. Logistic Regression được dò trên bốn giá trị \(C\in\{0{,}1;1;10;100\}\), không cân bằng trọng số lớp và giới hạn 2.000 vòng lặp. Decision Tree khởi tạo với cấu hình mặc định; Random Forest khởi tạo với 200 cây.
+Dù dữ liệu hiện không có giá trị thiếu, nhưng các bước tiền xử lý vẫn được đóng gói trong pipeline để khớp riêng ở từng fold: điền trung vị và chuẩn hóa biến số; điền giá trị phổ biến và mã hóa one-hot biến phân loại. So sánh ba mô hình là Logistic Regression, Decision Tree và Random Forest; dùng Dummy prior làm baseline. Logistic Regression được dò trên bốn giá trị \(C\in\{0{.}1;1;10;100\}\), không cân bằng trọng số lớp và giới hạn 2.000 vòng lặp. Decision Tree khởi tạo với cấu hình mặc định; Random Forest khởi tạo với 200 cây.
 
 \subsection{Chia dữ liệu và đánh giá}
 
@@ -16,7 +16,7 @@ Dữ liệu được chia phân tầng thành tập huấn luyện với 6.800 m
 
 \section{Kết quả so sánh mô hình}
 
-Cả bốn nhóm đặc trưng đều chọn Logistic Regression theo Accuracy CV. TN3 đạt kết quả cao nhất; mức chênh so với TN4 là 0,0044 điểm Accuracy, cho thấy lợi ích bổ sung của ba biến bị loại trong phép thử ablation là tương đối nhỏ trên bộ dữ liệu này.
+Cả bốn nhóm đặc trưng đều chọn Logistic Regression theo Accuracy CV. TN3 đạt kết quả cao nhất; mức chênh so với TN4 là 0.0044 điểm Accuracy, cho thấy lợi ích bổ sung của ba biến bị loại trong phép thử ablation là tương đối nhỏ trên bộ dữ liệu này.
 
 \begin{table}[H]
 \centering
@@ -26,16 +26,16 @@ Cả bốn nhóm đặc trưng đều chọn Logistic Regression theo Accuracy C
 \toprule
 Nhóm đặc trưng & Mô hình tốt nhất & Accuracy CV (\(\mu\pm\sigma\)) & Macro-F1 CV \\
 \midrule
-TN1 -- Điện thoại & Logistic Regression & \(0{,}5424\pm0{,}0070\) & 0,3813 \\
-TN2 -- Thói quen & Logistic Regression & \(0{,}5709\pm0{,}0128\) & 0,3145 \\
-TN3 -- Kết hợp & Logistic Regression & \(0{,}6797\pm0{,}0146\) & 0,6242 \\
-TN4 -- Ablation & Logistic Regression & \(0{,}6753\pm0{,}0150\) & 0,6113 \\
-Baseline -- Dummy prior & Dummy & \(0{,}5249\pm0{,}0003\) & 0,1721 \\
+TN1 -- Điện thoại & Logistic Regression & \(0{.}5424\pm0{.}0070\) & 0.3813 \\
+TN2 -- Thói quen & Logistic Regression & \(0{.}5709\pm0{.}0128\) & 0.3145 \\
+TN3 -- Kết hợp & Logistic Regression & \(0{.}6797\pm0{.}0146\) & 0.6242 \\
+TN4 -- Ablation & Logistic Regression & \(0{.}6753\pm0{.}0150\) & 0.6113 \\
+Baseline -- Dummy prior & Dummy & \(0{.}5249\pm0{.}0003\) & 0.1721 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Mô hình TN3 Logistic Regression với \(C=10\) đạt Accuracy CV trong vòng dò là 0,6799. Trên holdout, mô hình có Accuracy 0,6924 và Macro-F1 0,6433, cao hơn baseline Dummy prior (lần lượt 0,5253 và 0,1722). Khoảng tin cậy bootstrap phân tầng 95\% của Macro-F1 là \([0{,}6158;\ 0{,}6716]\); các chỉ số khác gồm Macro-Precision 0,6736, Macro-Recall 0,6216, Ordinal MAE 0,3259 và Quadratic Weighted Kappa 0,7393.
+Mô hình TN3 Logistic Regression với \(C=10\) đạt Accuracy CV trong vòng dò là 0.6799. Trên holdout, mô hình có Accuracy 0.6924 và Macro-F1 0.6433, cao hơn baseline Dummy prior (lần lượt 0.5253 và 0.1722). Khoảng tin cậy bootstrap phân tầng 95\% của Macro-F1 là \([0{.}6158;\ 0{.}6716]\); các chỉ số khác gồm Macro-Precision 0.6736, Macro-Recall 0.6216, Ordinal MAE 0.3259 và Quadratic Weighted Kappa 0.7393.
 
 \begin{table}[H]
 \centering
@@ -45,8 +45,8 @@ Mô hình TN3 Logistic Regression với \(C=10\) đạt Accuracy CV trong vòng 
 \toprule
 Mô hình & Accuracy & Macro-F1 & Recall Severe & 95\% CI Macro-F1 \\
 \midrule
-Dummy (prior) & 0,5253 & 0,1722 & 0,0000 & \([0{,}1722;\ 0{,}1722]\) \\
-TN3 Logistic Regression (\(C=10\)) & 0,6924 & 0,6433 & 0,5736 & \([0{,}6158;\ 0{,}6716]\) \\
+Dummy (prior) & 0.5253 & 0.1722 & 0.0000 & \([0{.}1722;\ 0{.}1722]\) \\
+TN3 Logistic Regression (\(C=10\)) & 0.6924 & 0.6433 & 0.5736 & \([0{.}6158;\ 0{.}6716]\) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -59,10 +59,10 @@ TN3 Logistic Regression (\(C=10\)) & 0,6924 & 0,6433 & 0,5736 & \([0{,}6158;\ 0{
 \toprule
 Lớp & Precision & Recall & F1-score & Số mẫu \\
 \midrule
-Optimal Recovery & 0,6667 & 0,6137 & 0,6391 & 277 \\
-Mild Deficit & 0,4818 & 0,4613 & 0,4713 & 401 \\
-Moderate Debt & 0,7751 & 0,8376 & 0,8052 & 893 \\
-Severe Sleep Debt & 0,7708 & 0,5736 & 0,6578 & 129 \\
+Optimal Recovery & 0.6667 & 0.6137 & 0.6391 & 277 \\
+Mild Deficit & 0.4818 & 0.4613 & 0.4713 & 401 \\
+Moderate Debt & 0.7751 & 0.8376 & 0.8052 & 893 \\
+Severe Sleep Debt & 0.7708 & 0.5736 & 0.6578 & 129 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -76,8 +76,8 @@ Severe Sleep Debt & 0,7708 & 0,5736 & 0,6578 & 129 \\
 \label{fig:confusion}
 \end{figure}
 
-Precision của lớp \textit{Severe Sleep Debt} đạt 77.08\%, trong khi Recall chỉ có 57.36\%. Mô hình đã bỏ sót 55/129 mẫu Severe thực tế (khoảng 42,6\%), phần lớn bị phân loại thành \textit{Moderate Debt}. Kết quả phản ánh sự đánh đổi khi ta ưu tiên Accuracy tổng thể trên dữ liệu mất cân bằng.
+Precision của lớp \textit{Severe Sleep Debt} đạt 77.08\%, trong khi Recall chỉ có 57.36\%. Mô hình đã bỏ sót 55/129 mẫu Severe thực tế (khoảng 42.6\%), phần lớn bị phân loại thành \textit{Moderate Debt}. Kết quả phản ánh sự đánh đổi khi ta ưu tiên Accuracy tổng thể trên dữ liệu mất cân bằng.
 
 \section{Thảo luận và trả lời câu hỏi nghiên cứu}
 
-Với RQ4, nhóm đặc trưng kết hợp TN3 cho Accuracy CV cao nhất nhưng chỉ nhỉnh hơn TN4 ablation 0,0044 điểm. Do đó, mức đóng góp thêm của các biến bị loại còn bị hạn chế trong thiết lập này. Mô hình vượt baseline trên holdout đã dùng trong quá trình phát triển, nên chưa có bằng chứng đánh giá độc lập. Phép thử ablation thể hiện độ nhạy của kết quả với lựa chọn đặc trưng, không chứng minh được quan hệ nhân quả. Nghiên cứu cũng chưa tính Feature Importance hoặc SHAP \cite{lundberg2017shap}, vì vậy chưa kết luận về đóng góp riêng của từng biến.
+Với RQ4, nhóm đặc trưng kết hợp TN3 cho Accuracy CV cao nhất nhưng chỉ nhỉnh hơn TN4 ablation 0.0044 điểm. Do đó, mức đóng góp thêm của các biến bị loại còn bị hạn chế trong thiết lập này. Mô hình vượt baseline trên holdout đã dùng trong quá trình phát triển, nên chưa có bằng chứng đánh giá độc lập. Phép thử ablation thể hiện độ nhạy của kết quả với lựa chọn đặc trưng, không chứng minh được quan hệ nhân quả. Nghiên cứu cũng chưa tính Feature Importance hoặc SHAP \cite{lundberg2017shap}, vì vậy chưa kết luận về đóng góp riêng của từng biến.
